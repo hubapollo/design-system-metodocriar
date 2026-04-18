@@ -1,0 +1,547 @@
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --verde:#29403C;--turquesa:#7EBFB3;--terracota:#BF907E;
+  --cinza:#71807D;--marrom:#6A5B56;--branco:#FFFFFF;
+  --off:#F7F6F4;--surface:#EEF2F1;
+  --border:rgba(41,64,60,.1);--border-md:rgba(41,64,60,.18);
+  --muted:rgba(41,64,60,.38);
+  --pf:'Playfair Display',serif;--mt:'Montserrat',sans-serif;
+}
+body{font-family:var(--mt);background:transparent;color:var(--verde)}
+.ds{padding:1.5rem 0;max-width:680px}
+.ds-title{font-family:var(--pf);font-size:22px;font-weight:700;color:var(--verde);margin-bottom:3px}
+.ds-sub{font-size:12px;color:var(--cinza);margin-bottom:1.5rem}
+
+/* Tabs */
+.tabs{display:flex;border-bottom:.5px solid var(--border-md);margin-bottom:1.5rem;overflow-x:auto}
+.tab{padding:.45rem .85rem;font-size:11px;cursor:pointer;color:var(--cinza);border:none;background:none;border-bottom:2px solid transparent;font-family:var(--mt);font-weight:500;white-space:nowrap;letter-spacing:.02em}
+.tab.active{color:var(--verde);border-bottom-color:var(--verde)}
+.panel{display:none}.panel.active{display:block}
+
+.sec-label{font-size:10px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--cinza);margin-bottom:.75rem;padding-bottom:.4rem;border-bottom:.5px solid var(--border)}
+.section{margin-bottom:2rem}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.info{background:#EBF0EF;border-radius:6px;padding:.55rem .85rem;font-size:11px;color:var(--verde);font-family:var(--mt);line-height:1.6;border:.5px solid rgba(41,64,60,.1)}
+.info strong{font-weight:500}
+
+/* ── TEMPLATE GRID ── */
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tc{display:flex;flex-direction:column;gap:5px}
+
+/* card preview */
+.cv{aspect-ratio:4/5;border-radius:8px;border:.5px solid var(--border-md);overflow:hidden;display:flex;flex-direction:column;position:relative}
+.cv-light{background:#FFFFFF}
+.cv-dark{background:var(--verde)}
+.cv-surf{background:var(--surface)}
+
+/* zone blocks */
+.z-top{padding:6px 7px 0;display:flex;justify-content:flex-end}
+.z-logo{width:12px;height:12px;border-radius:2px;background:var(--verde);opacity:.3;flex-shrink:0}
+.z-logo-w{width:12px;height:12px;border-radius:2px;background:#fff;opacity:.4;flex-shrink:0}
+.z-center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 8px;gap:4px;text-align:center}
+.z-left{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:6px 8px;gap:4px}
+.z-foot{padding:0 7px 5px;display:flex;align-items:center;justify-content:space-between}
+
+/* placeholders */
+.ph{border-radius:2px}
+.ph-h{height:6px;background:var(--verde);opacity:.6}
+.ph-hw{height:6px;background:#fff;opacity:.5}
+.ph-b{height:4px;background:var(--marrom);opacity:.25}
+.ph-bw{height:4px;background:#fff;opacity:.3}
+.ph-s{height:3px;background:var(--cinza);opacity:.2}
+.ph-sw{height:3px;background:#fff;opacity:.25}
+.ph-accent{height:4px;background:var(--turquesa);opacity:.7}
+.ph-terra{height:6px;background:var(--terracota);opacity:.6}
+.ph-img{background:var(--surface);border-radius:4px;flex:1;display:flex;align-items:center;justify-content:center;border:.5px solid var(--border)}
+.ph-img-d{background:rgba(255,255,255,.08);border-radius:4px;flex:1;display:flex;align-items:center;justify-content:center;border:.5px solid rgba(255,255,255,.12)}
+.ph-icon{width:16px;height:16px;border-radius:3px;background:var(--turquesa);opacity:.5;align-self:center}
+.ph-num{font-size:16px;font-weight:700;color:var(--verde);opacity:.2;line-height:1;font-family:var(--pf)}
+.ph-num-w{font-size:16px;font-weight:700;color:#fff;opacity:.25;line-height:1;font-family:var(--pf)}
+.ph-dot-row{display:flex;gap:3px}
+.ph-dot{width:4px;height:4px;border-radius:50%;background:var(--cinza);opacity:.25}
+.ph-dot-w{width:4px;height:4px;border-radius:50%;background:#fff;opacity:.3}
+.ph-petal{position:absolute;border-radius:50% 0;background:var(--verde);opacity:.07}
+.ph-progress{display:flex;align-items:center;gap:3px}
+.ph-line{flex:1;height:1px;background:var(--border)}
+.ph-dot-prog{width:4px;height:4px;border-radius:50%;background:var(--turquesa)}
+.ph-arrow{width:10px;height:10px;border-radius:50%;background:var(--turquesa);opacity:.6;flex-shrink:0}
+.ph-arrow-w{width:10px;height:10px;border-radius:50%;background:#fff;opacity:.4;flex-shrink:0}
+.ph-avatar{width:10px;height:10px;border-radius:50%;background:var(--verde);opacity:.4}
+.ph-avatar-w{width:10px;height:10px;border-radius:50%;background:#fff;opacity:.4}
+.ph-handle{height:3px;width:22px;border-radius:2px;background:var(--cinza);opacity:.25}
+.ph-handle-w{height:3px;width:22px;border-radius:2px;background:#fff;opacity:.3}
+
+/* annotation */
+.ann{background:var(--off);border-radius:6px;padding:.4rem .6rem}
+.ann-t{font-size:9px;font-weight:500;color:var(--verde);margin-bottom:2px;font-family:var(--mt)}
+.ann-d{font-size:8px;color:var(--cinza);line-height:1.5;font-family:var(--mt)}
+
+/* SOURCE tag */
+.src{display:inline-block;font-size:8px;padding:1px 5px;border-radius:3px;font-family:var(--mt);font-weight:500;margin-bottom:3px}
+.src-a{background:#EBF0EF;color:var(--verde)}
+.src-b{background:#EAF4F2;color:#1F6B62}
+.src-both{background:#F5EDEA;color:#8B4A38}
+
+/* compare table */
+.ctab{width:100%;border-collapse:collapse;font-size:10px;font-family:var(--mt)}
+.ctab th{padding:5px 8px;text-align:left;font-weight:500;color:var(--verde);border-bottom:.5px solid var(--border-md);font-size:9px;text-transform:uppercase;letter-spacing:.06em}
+.ctab td{padding:5px 8px;color:var(--marrom);border-bottom:.5px solid var(--border);line-height:1.5;vertical-align:top}
+.ctab td:first-child{color:var(--verde);font-weight:500}
+
+/* Swatch */
+.palette{display:flex;gap:8px;flex-wrap:wrap}
+.sw-g{display:flex;flex-direction:column;gap:3px;align-items:center}
+.sw{width:44px;height:44px;border-radius:8px;border:.5px solid var(--border-md)}
+.sw-hex{font-size:8px;color:var(--cinza);font-family:monospace;text-align:center}
+.sw-name{font-size:8px;color:var(--verde);text-align:center;max-width:52px;line-height:1.3;font-weight:500}
+
+/* spacing */
+.sp-row{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+.sp-bar{background:var(--turquesa);border-radius:2px;height:7px;opacity:.6}
+.sp-lbl{font-size:11px;font-weight:500;color:var(--verde);min-width:38px}
+.sp-desc{font-size:10px;color:var(--cinza)}
+
+/* badge */
+.badge{display:inline-flex;align-items:center;padding:3px 9px;font-size:10px;font-weight:500;border-radius:999px;font-family:var(--mt)}
+.bv{background:#EBF0EF;color:var(--verde)}.bt{background:#EAF4F2;color:#1F6B62}
+.bte{background:#F5EDEA;color:#8B4A38}.bc{background:#EFF2F1;color:#3D5250}
+.bm{background:#F0EDE9;color:var(--marrom)}.bsq{border-radius:6px}
+.bd{background:#FFEBEE;color:#C62828}.bs{background:#E8F5E9;color:#2E7D32}
+.bw{background:#FFF8E1;color:#7B5800}
+
+/* tagline */
+.tl-row{background:var(--off);border-radius:8px;padding:.65rem 1rem;margin-bottom:7px;border:.5px solid var(--border)}
+.tl-text{font-family:var(--pf);font-size:13px;color:var(--verde);font-style:italic;line-height:1.5}
+
+/* rhythm */
+.rh{border-radius:7px;padding:.6rem .9rem;margin-bottom:5px;display:flex;justify-content:space-between;align-items:center}
+.rh-n{font-size:9px;font-family:monospace;opacity:.55;min-width:22px}
+.rh-t{font-size:11px;font-family:var(--mt);font-weight:500}
+.rh-s{font-size:9px;font-family:var(--mt);opacity:.65}
+
+/* icon demo */
+.icon-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.icon-item{display:flex;flex-direction:column;align-items:center;gap:4px}
+.icon-lbl{font-size:8px;color:var(--cinza);font-family:var(--mt)}
+
+/* card demo */
+.demo-card{background:var(--branco, #fff);border-radius:20px;border:.5px solid var(--border-md);padding:1.1rem;box-shadow:0 1px 6px rgba(41,64,60,.07)}
+</style>
+
+<div class="ds">
+  <div class="ds-title">Design System — Psicopedagogia Criativa</div>
+  <div class="ds-sub">Jucelia Rocha · Carrossel 4:5 Instagram · 1080×1350px · v3.0</div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="st('cores')">Cores</button>
+    <button class="tab" onclick="st('tipo')">Tipografia</button>
+    <button class="tab" onclick="st('espaco')">Espaço</button>
+    <button class="tab" onclick="st('comp')">Componentes</button>
+    <button class="tab" onclick="st('tmpl')">Templates</button>
+    <button class="tab" onclick="st('conteudo')">Conteúdo</button>
+  </div>
+
+  <!-- CORES -->
+  <div id="cores" class="panel active">
+    <div class="section">
+      <div class="sec-label">Primárias — 30%</div>
+      <div class="palette">
+        <div class="sw-g"><div class="sw" style="background:#29403C"></div><div class="sw-hex">#29403C</div><div class="sw-name">Verde Profundo</div></div>
+        <div class="sw-g"><div class="sw" style="background:#7EBFB3;border-color:rgba(126,191,179,.3)"></div><div class="sw-hex">#7EBFB3</div><div class="sw-name">Turquesa Suave</div></div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="sec-label">Secundárias — 10%</div>
+      <div class="palette">
+        <div class="sw-g"><div class="sw" style="background:#BF907E;border-color:rgba(191,144,126,.3)"></div><div class="sw-hex">#BF907E</div><div class="sw-name">Terracota Natural</div></div>
+        <div class="sw-g"><div class="sw" style="background:#71807D;border-color:rgba(113,128,125,.3)"></div><div class="sw-hex">#71807D</div><div class="sw-name">Cinza Esverdeado</div></div>
+        <div class="sw-g"><div class="sw" style="background:#6A5B56;border-color:rgba(106,91,86,.3)"></div><div class="sw-hex">#6A5B56</div><div class="sw-name">Marrom Acinzentado</div></div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="sec-label">Neutras — 60%</div>
+      <div class="palette">
+        <div class="sw-g"><div class="sw" style="background:#FFFFFF"></div><div class="sw-hex">#FFFFFF</div><div class="sw-name">Branco Puro</div></div>
+        <div class="sw-g"><div class="sw" style="background:#F7F6F4"></div><div class="sw-hex">#F7F6F4</div><div class="sw-name">Off-white</div></div>
+        <div class="sw-g"><div class="sw" style="background:#EEF2F1"></div><div class="sw-hex">#EEF2F1</div><div class="sw-name">Surface</div></div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="sec-label">Regra de uso por slide — Turquesa OU Terracota, nunca os dois</div>
+      <div style="display:flex;height:20px;border-radius:6px;overflow:hidden;border:.5px solid var(--border-md);margin-bottom:8px">
+        <div style="width:60%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--cinza);font-family:var(--mt);border-right:.5px solid var(--border-md)">60% Branco</div>
+        <div style="width:30%;background:#29403C;display:flex;align-items:center;justify-content:center;font-size:9px;color:#EEF2F1;font-family:var(--mt)">30% Verde</div>
+        <div style="width:10%;background:#7EBFB3;display:flex;align-items:center;justify-content:center;font-size:9px;color:#29403C;font-family:var(--mt)">10%</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <span class="badge bv bsq">Educativo → Turquesa</span>
+        <span class="badge bte bsq">Emocional → Terracota</span>
+        <span class="badge bt bsq">Prático → Turquesa</span>
+        <span class="badge bm bsq">Prova → Verde dom.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIPOGRAFIA -->
+  <div id="tipo" class="panel">
+    <div class="section">
+      <div class="sec-label">Famílias</div>
+      <div class="row">
+        <div style="background:#fff;border:.5px solid var(--border-md);border-radius:12px;padding:.9rem 1.1rem;flex:1;min-width:140px">
+          <div style="font-size:9px;color:var(--cinza);font-family:var(--mt);margin-bottom:5px;text-transform:uppercase;letter-spacing:.07em">Títulos</div>
+          <div style="font-family:var(--pf);font-size:20px;font-weight:700;color:var(--verde);margin-bottom:3px">Playfair Display</div>
+          <div style="font-size:10px;color:var(--cinza);font-family:var(--mt)">400 · 600 · 700 · italic</div>
+        </div>
+        <div style="background:#fff;border:.5px solid var(--border-md);border-radius:12px;padding:.9rem 1.1rem;flex:1;min-width:140px">
+          <div style="font-size:9px;color:var(--cinza);font-family:var(--mt);margin-bottom:5px;text-transform:uppercase;letter-spacing:.07em">Corpo</div>
+          <div style="font-family:var(--mt);font-size:18px;font-weight:400;color:var(--verde);margin-bottom:3px">Montserrat</div>
+          <div style="font-size:10px;color:var(--cinza);font-family:var(--mt)">300 · 400 · 500 · 600</div>
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="sec-label">Escala no slide 1080px</div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="padding-bottom:10px;border-bottom:.5px solid var(--border)">
+          <div style="font-size:9px;color:var(--cinza);font-family:monospace;margin-bottom:3px">Playfair 700 · 80–96px · capa hero</div>
+          <div style="font-family:var(--pf);font-size:26px;font-weight:700;color:var(--verde)">A mente floresce</div>
+        </div>
+        <div style="padding-bottom:10px;border-bottom:.5px solid var(--border)">
+          <div style="font-size:9px;color:var(--cinza);font-family:monospace;margin-bottom:3px">Playfair 600 · 52–64px · headline principal</div>
+          <div style="font-family:var(--pf);font-size:21px;font-weight:600;color:var(--verde)">Seu filho aprende diferente</div>
+        </div>
+        <div style="padding-bottom:10px;border-bottom:.5px solid var(--border)">
+          <div style="font-size:9px;color:var(--cinza);font-family:monospace;margin-bottom:3px">Playfair 400 italic · 36–44px · subtítulo / tagline</div>
+          <div style="font-family:var(--pf);font-size:16px;font-weight:400;font-style:italic;color:var(--verde)">Não prometo milagre. Prometo caminho.</div>
+        </div>
+        <div style="padding-bottom:10px;border-bottom:.5px solid var(--border)">
+          <div style="font-size:9px;color:var(--cinza);font-family:monospace;margin-bottom:3px">Montserrat 400 · 28–32px · corpo</div>
+          <div style="font-family:var(--mt);font-size:13px;color:var(--marrom);line-height:1.7">Texto de corpo com espaçamento generoso. Cor marrom acinzentado #6A5B56.</div>
+        </div>
+        <div style="padding-bottom:10px;border-bottom:.5px solid var(--border)">
+          <div style="font-size:9px;color:var(--cinza);font-family:monospace;margin-bottom:3px">Montserrat 600–700 · números/CTA</div>
+          <div style="font-family:var(--mt);font-size:22px;font-weight:700;color:var(--verde)">87%</div>
+        </div>
+        <div>
+          <div style="font-size:9px;color:var(--cinza);font-family:monospace;margin-bottom:3px">Montserrat 300 · caption / handle</div>
+          <div style="font-family:var(--mt);font-size:11px;font-weight:300;color:var(--cinza)">@psicopedagogiacriativa · Jucelia Rocha</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ESPAÇO -->
+  <div id="espaco" class="panel">
+    <div class="section">
+      <div class="sec-label">Grid 8px</div>
+      <div class="sp-row"><div class="sp-bar" style="width:4px"></div><span class="sp-lbl">xs 4</span><span class="sp-desc">gap inline, ícone ↔ label</span></div>
+      <div class="sp-row"><div class="sp-bar" style="width:8px"></div><span class="sp-lbl">sm 8</span><span class="sp-desc">ícones, labels internas</span></div>
+      <div class="sp-row"><div class="sp-bar" style="width:16px"></div><span class="sp-lbl">md 16</span><span class="sp-desc">padding interno de componente</span></div>
+      <div class="sp-row"><div class="sp-bar" style="width:24px"></div><span class="sp-lbl">lg 24</span><span class="sp-desc">gutter de painel</span></div>
+      <div class="sp-row"><div class="sp-bar" style="width:32px"></div><span class="sp-lbl">xl 32</span><span class="sp-desc">separação entre seções</span></div>
+      <div class="sp-row"><div class="sp-bar" style="width:48px"></div><span class="sp-lbl">2xl 48</span><span class="sp-desc">hero breathing room</span></div>
+      <div class="info" style="margin-top:.75rem"><strong>Safe zone: 72px</strong> — margem mínima nas 4 bordas. Nenhum conteúdo fora desta área.</div>
+    </div>
+    <div class="section">
+      <div class="sec-label">Raios</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="background:var(--surface);border:.5px solid var(--border-md);width:44px;height:44px;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px"><span style="font-size:10px;font-weight:500;color:var(--verde)">6</span><span style="font-size:8px;color:var(--cinza)">sm</span></div></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="background:var(--surface);border:.5px solid var(--border-md);width:44px;height:44px;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px"><span style="font-size:10px;font-weight:500;color:var(--verde)">8</span><span style="font-size:8px;color:var(--cinza)">input</span></div></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="background:var(--surface);border:.5px solid var(--border-md);width:44px;height:44px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px"><span style="font-size:10px;font-weight:500;color:var(--verde)">12</span><span style="font-size:8px;color:var(--cinza)">lg</span></div></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="background:var(--surface);border:.5px solid var(--border-md);width:44px;height:44px;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px"><span style="font-size:10px;font-weight:500;color:var(--verde)">20</span><span style="font-size:8px;color:var(--cinza)">card</span></div></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="background:var(--surface);border:.5px solid var(--border-md);width:56px;height:44px;border-radius:999px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px"><span style="font-size:10px;font-weight:500;color:var(--verde)">pill</span></div></div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="sec-label">Sombras</div>
+      <div class="row">
+        <div style="background:#fff;border:.5px solid var(--border-md);border-radius:12px;padding:.9rem;flex:1">
+          <div style="font-size:9px;color:var(--cinza);font-family:var(--mt);margin-bottom:8px;text-transform:uppercase;letter-spacing:.07em">Shadow sm</div>
+          <div style="background:#fff;border-radius:8px;padding:.65rem;box-shadow:0 1px 4px rgba(41,64,60,.10),0 1px 2px rgba(41,64,60,.07);font-size:10px;color:var(--cinza);border:.5px solid var(--border)">elevação padrão</div>
+        </div>
+        <div style="background:#fff;border:.5px solid var(--border-md);border-radius:12px;padding:.9rem;flex:1">
+          <div style="font-size:9px;color:var(--cinza);font-family:var(--mt);margin-bottom:8px;text-transform:uppercase;letter-spacing:.07em">Shadow md</div>
+          <div style="background:#fff;border-radius:8px;padding:.65rem;box-shadow:0 4px 16px rgba(41,64,60,.13),0 2px 4px rgba(41,64,60,.07);font-size:10px;color:var(--cinza);border:.5px solid var(--border)">hover / float</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPONENTES -->
+  <div id="comp" class="panel">
+    <div class="section">
+      <div class="sec-label">Badges + Pills</div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px">
+        <span class="badge bv bsq">Segue</span><span class="badge bt bsq">Muda</span><span class="badge bte bsq">Descarta</span>
+      </div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap">
+        <span class="badge bd">destructive</span><span class="badge bs">success</span><span class="badge bw">warning</span>
+        <span class="badge bt">refine</span><span class="badge bv">builder</span><span class="badge bc">checker</span>
+      </div>
+    </div>
+    <div class="section">
+      <div class="sec-label">Card padrão</div>
+      <div class="demo-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:9px">
+          <span class="badge bv bsq" style="font-size:9px">educativo</span>
+          <span style="font-size:9px;font-family:monospace;color:var(--cinza)">01</span>
+        </div>
+        <div style="font-family:var(--pf);font-size:14px;font-weight:600;color:var(--verde);line-height:1.4;margin-bottom:5px">Título em Playfair Display</div>
+        <div style="font-family:var(--mt);font-size:10px;color:var(--marrom);line-height:1.65">Descrição em Montserrat marrom acinzentado. Duas linhas máximo.</div>
+        <div style="margin-top:9px;padding-top:9px;border-top:.5px solid var(--border);display:flex;align-items:center;gap:5px">
+          <div style="width:3px;height:3px;border-radius:50%;background:var(--turquesa)"></div>
+          <span style="font-size:9px;color:var(--cinza);font-family:var(--mt)">detalhe acento turquesa</span>
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="sec-label">Card emocional — borda terracota</div>
+      <div class="demo-card" style="border-left:3px solid #BF907E">
+        <div style="font-family:var(--pf);font-size:14px;font-weight:600;color:var(--verde);line-height:1.4;margin-bottom:5px">Você não é uma mãe ruim</div>
+        <div style="font-family:var(--mt);font-size:10px;color:var(--marrom);line-height:1.65">Slides de validação emocional, acolhimento e conexão.</div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="sec-label">Ícones — line art 2px · #6A5B56 ou #71807D</div>
+      <div class="icon-row">
+        <div class="icon-item"><svg width="26" height="26" viewBox="0 0 28 28" fill="none"><rect x="5" y="4" width="18" height="22" rx="2" stroke="#6A5B56" stroke-width="2"/><line x1="9" y1="10" x2="19" y2="10" stroke="#6A5B56" stroke-width="2" stroke-linecap="round"/><line x1="9" y1="14" x2="19" y2="14" stroke="#6A5B56" stroke-width="2" stroke-linecap="round"/><line x1="9" y1="18" x2="15" y2="18" stroke="#6A5B56" stroke-width="2" stroke-linecap="round"/></svg><div class="icon-lbl">educação</div></div>
+        <div class="icon-item"><svg width="26" height="26" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="8" stroke="#71807D" stroke-width="2"/><path d="M10 14c0-2.2 1.8-4 4-4s4 1.8 4 4-1.8 4-4 4" stroke="#71807D" stroke-width="2" stroke-linecap="round"/><circle cx="14" cy="14" r="1.5" fill="#71807D"/></svg><div class="icon-lbl">mente</div></div>
+        <div class="icon-item"><svg width="26" height="26" viewBox="0 0 28 28" fill="none"><path d="M14 7c-4 0-7 2.7-7 6 0 2 1 3.7 2.5 4.8L8 22l4.5-2c.5.1 1 .2 1.5.2 4 0 7-2.7 7-6s-3-7-7-7z" stroke="#6A5B56" stroke-width="2" stroke-linejoin="round"/></svg><div class="icon-lbl">comunicação</div></div>
+        <div class="icon-item"><svg width="26" height="26" viewBox="0 0 28 28" fill="none"><path d="M14 6C14 6 7 10 7 16a7 7 0 0014 0c0-6-7-10-7-10z" stroke="#6A5B56" stroke-width="2" stroke-linejoin="round"/></svg><div class="icon-lbl">crescimento</div></div>
+        <div class="icon-item"><svg width="26" height="26" viewBox="0 0 28 28" fill="none"><path d="M10 13l3 3 6-6" stroke="#71807D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="14" r="9" stroke="#71807D" stroke-width="2"/></svg><div class="icon-lbl">conquista</div></div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="sec-label">Linhas divisoras — retas e orgânicas</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div><div style="height:1.5px;border-radius:1px;background:#29403C;width:100%;margin-bottom:4px"></div><span style="font-size:9px;color:var(--cinza);font-family:var(--mt)">#29403C · 1.5px · autoridade</span></div>
+        <div><div style="height:1px;background:#7EBFB3;width:100%;margin-bottom:4px;border-radius:1px"></div><span style="font-size:9px;color:var(--cinza);font-family:var(--mt)">#7EBFB3 · 1px · acento técnico</span></div>
+        <div><div style="height:1px;background:#BF907E;width:100%;margin-bottom:4px;border-radius:1px"></div><span style="font-size:9px;color:var(--cinza);font-family:var(--mt)">#BF907E · 1px · acento emocional</span></div>
+        <div><svg width="100%" height="8" viewBox="0 0 300 8" preserveAspectRatio="none"><path d="M0,4 Q37.5,0 75,4 Q112.5,8 150,4 Q187.5,0 225,4 Q262.5,8 300,4" fill="none" stroke="#71807D" stroke-width="1.2"/></svg><span style="font-size:9px;color:var(--cinza);font-family:var(--mt)">#71807D ondulada · orgânica</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEMPLATES -->
+  <div id="tmpl" class="panel">
+
+    <div class="section">
+      <div class="sec-label">Origem dos templates</div>
+      <div style="display:flex;gap:8px;margin-bottom:1rem">
+        <span class="src src-a">Modelo A</span><span style="font-size:11px;color:var(--cinza);font-family:var(--mt)">Template com número de tópico grande + footer avatar/seta/progresso</span>
+      </div>
+      <div style="display:flex;gap:8px">
+        <span class="src src-b">Modelo B</span><span style="font-size:11px;color:var(--cinza);font-family:var(--mt)">Template com logo no topo + composição centrada + numeração base</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="sec-label">6 Templates unificados</div>
+      <div class="tgrid">
+
+        <!-- T1 CAPA -->
+        <div class="tc">
+          <div class="cv cv-light">
+            <div class="z-top"><div class="ph-logo" style="width:10px;height:10px;border-radius:2px;background:var(--verde);opacity:.25"></div></div>
+            <!-- petal decorations -->
+            <div class="ph-petal" style="width:50px;height:50px;top:-10px;left:5px;transform:rotate(20deg)"></div>
+            <div class="ph-petal" style="width:30px;height:30px;bottom:20px;right:5px;transform:rotate(-40deg)"></div>
+            <div class="z-center" style="gap:5px">
+              <div class="ph ph-h" style="width:80%"></div>
+              <div class="ph ph-h" style="width:90%"></div>
+              <div class="ph ph-h" style="width:70%"></div>
+              <div class="ph ph-h" style="width:85%"></div>
+              <div style="margin-top:4px"><div class="ph ph-s" style="width:65%"></div></div>
+            </div>
+            <div class="z-foot">
+              <div style="display:flex;align-items:center;gap:3px"><div class="ph-avatar"></div><div class="ph-handle"></div></div>
+              <div class="ph-arrow"></div>
+            </div>
+          </div>
+          <div class="ann">
+            <div style="display:flex;gap:4px;margin-bottom:3px"><span class="src src-both">A+B</span></div>
+            <div class="ann-t">T1 · Capa Hero</div>
+            <div class="ann-d">Logo sup dir · Headline multilinha Playfair 700 centrada · Subtítulo italic · Pétalas bg 7% · Footer avatar+seta</div>
+          </div>
+        </div>
+
+        <!-- T2 TEXTO SIMPLES -->
+        <div class="tc">
+          <div class="cv cv-surf">
+            <div class="z-top"><div class="ph-logo" style="width:10px;height:10px;border-radius:2px;background:var(--verde);opacity:.2"></div></div>
+            <div class="z-left" style="padding:4px 8px">
+              <div class="ph-num" style="font-size:14px">01</div>
+              <div class="ph ph-h" style="width:75%;margin:3px 0 6px;height:5px"></div>
+              <div class="ph ph-b" style="width:95%;margin-bottom:3px"></div>
+              <div class="ph ph-b" style="width:88%;margin-bottom:3px"></div>
+              <div class="ph ph-b" style="width:80%;margin-bottom:3px"></div>
+              <div class="ph ph-b" style="width:70%"></div>
+            </div>
+            <div class="z-foot">
+              <div style="display:flex;align-items:center;gap:3px"><div class="ph-avatar"></div><div class="ph-handle"></div></div>
+              <div class="ph-progress"><div class="ph-line" style="width:24px"><div class="ph-dot-prog" style="position:absolute;top:-2px;left:35%"></div></div><div class="ph-arrow"></div></div>
+            </div>
+          </div>
+          <div class="ann">
+            <div style="display:flex;gap:4px;margin-bottom:3px"><span class="src src-a">Modelo A</span></div>
+            <div class="ann-t">T2 · Conteúdo texto</div>
+            <div class="ann-d">Nº tópico grande · Subtítulo bold · Parágrafo corpo · Footer progresso+seta · Fundo surface</div>
+          </div>
+        </div>
+
+        <!-- T3 TEXTO ALT -->
+        <div class="tc">
+          <div class="cv cv-light">
+            <div class="z-top"><div class="ph-logo" style="width:10px;height:10px;border-radius:2px;background:var(--verde);opacity:.25"></div></div>
+            <div class="z-center" style="gap:5px;padding:4px 8px">
+              <div class="ph ph-accent" style="width:55%;height:5px;align-self:center"></div>
+              <div class="ph ph-h" style="width:80%;height:5px"></div>
+              <div style="margin-top:4px;width:100%;display:flex;flex-direction:column;gap:3px">
+                <div class="ph ph-b" style="width:95%"></div>
+                <div class="ph ph-b" style="width:85%"></div>
+                <div class="ph ph-b" style="width:90%"></div>
+              </div>
+            </div>
+            <div class="z-foot">
+              <div style="display:flex;align-items:center;gap:3px"><div class="ph-avatar"></div><div class="ph-handle"></div></div>
+              <div style="font-size:8px;color:var(--cinza);font-family:monospace">2</div>
+            </div>
+          </div>
+          <div class="ann">
+            <div style="display:flex;gap:4px;margin-bottom:3px"><span class="src src-b">Modelo B</span></div>
+            <div class="ann-t">T3 · Texto centrado</div>
+            <div class="ann-d">Acento colorido acima do título · Headline centralizada · Corpo · Numeração simples no footer · Fundo branco</div>
+          </div>
+        </div>
+
+        <!-- T4 IMAGEM DARK -->
+        <div class="tc">
+          <div class="cv cv-dark">
+            <div class="z-top"><div class="ph-logo-w" style="width:10px;height:10px;border-radius:2px"></div></div>
+            <div style="padding:2px 8px 4px">
+              <div class="ph-num-w" style="font-size:12px">03</div>
+              <div class="ph ph-hw" style="width:70%;height:5px;margin:3px 0"></div>
+            </div>
+            <div class="ph-img-d" style="margin:0 7px;flex:1"></div>
+            <div class="z-foot" style="padding:5px 7px">
+              <div style="display:flex;align-items:center;gap:3px"><div class="ph-avatar-w"></div><div class="ph-handle-w"></div></div>
+              <div class="ph-progress"><div class="ph-line" style="width:24px;background:rgba(255,255,255,.15)"><div class="ph-dot-prog" style="position:absolute;top:-2px;left:20%;background:rgba(255,255,255,.6)"></div></div><div class="ph-arrow-w"></div></div>
+            </div>
+          </div>
+          <div class="ann">
+            <div style="display:flex;gap:4px;margin-bottom:3px"><span class="src src-a">Modelo A</span></div>
+            <div class="ann-t">T4 · Imagem dark</div>
+            <div class="ann-d">Fundo verde #29403C · Nº + subtítulo brancos · Área imagem grande · Footer invertido</div>
+          </div>
+        </div>
+
+        <!-- T5 LISTA/BULLETS -->
+        <div class="tc">
+          <div class="cv cv-light">
+            <div class="z-top"><div class="ph-logo" style="width:10px;height:10px;border-radius:2px;background:var(--verde);opacity:.25"></div></div>
+            <div class="z-left" style="padding:4px 8px;gap:5px">
+              <div class="ph ph-h" style="width:70%;height:5px;margin-bottom:4px"></div>
+              <div style="display:flex;align-items:center;gap:4px"><div style="width:4px;height:4px;border-radius:50%;background:var(--turquesa);flex-shrink:0"></div><div class="ph ph-b" style="width:80%"></div></div>
+              <div style="display:flex;align-items:center;gap:4px"><div style="width:4px;height:4px;border-radius:50%;background:var(--turquesa);flex-shrink:0"></div><div class="ph ph-b" style="width:70%"></div></div>
+              <div style="display:flex;align-items:center;gap:4px"><div style="width:4px;height:4px;border-radius:50%;background:var(--turquesa);flex-shrink:0"></div><div class="ph ph-b" style="width:85%"></div></div>
+            </div>
+            <div class="z-foot">
+              <div style="display:flex;align-items:center;gap:3px"><div class="ph-avatar"></div><div class="ph-handle"></div></div>
+              <div style="font-size:8px;color:var(--cinza);font-family:monospace">4</div>
+            </div>
+          </div>
+          <div class="ann">
+            <div style="display:flex;gap:4px;margin-bottom:3px"><span class="src src-b">Modelo B</span></div>
+            <div class="ann-t">T5 · Lista / bullets</div>
+            <div class="ann-d">Título + 3–4 bullets com dot turquesa · Numeração base · Fundo branco · Derivado do card 03 do modelo B</div>
+          </div>
+        </div>
+
+        <!-- T6 CTA FINAL -->
+        <div class="tc">
+          <div class="cv cv-dark">
+            <div class="z-top"><div class="ph-logo-w" style="width:10px;height:10px;border-radius:2px"></div></div>
+            <div class="ph-petal" style="width:60px;height:60px;bottom:-10px;left:-10px;transform:rotate(30deg);background:#fff"></div>
+            <div class="z-center" style="gap:5px">
+              <div class="ph ph-hw" style="width:70%;height:7px"></div>
+              <div class="ph ph-hw" style="width:55%;height:7px"></div>
+              <div class="ph ph-hw" style="width:75%;height:7px"></div>
+              <div style="margin-top:4px"><div class="ph ph-sw" style="width:80%"></div></div>
+            </div>
+            <div style="display:flex;justify-content:center;gap:6px;padding:0 8px 8px">
+              <div class="ph-dot-w"></div><div class="ph-dot-w"></div><div class="ph-dot-w"></div><div class="ph-dot-w"></div>
+            </div>
+          </div>
+          <div class="ann">
+            <div style="display:flex;gap:4px;margin-bottom:3px"><span class="src src-a">Modelo A</span></div>
+            <div class="ann-t">T6 · CTA Final</div>
+            <div class="ann-d">Fundo verde · Headline Playfair bold branca centrada · Tagline italic · Pétala decorativa · Ícones sociais base</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="sec-label">Fundos por template</div>
+      <table class="ctab">
+        <tr><th>Template</th><th>Fundo</th><th>Texto principal</th><th>Acento</th></tr>
+        <tr><td>T1 Capa</td><td>#FFFFFF</td><td>#29403C Playfair</td><td>Pétalas 7%</td></tr>
+        <tr><td>T2 Texto</td><td>#EEF2F1 surface</td><td>#29403C + #6A5B56</td><td>#7EBFB3</td></tr>
+        <tr><td>T3 Texto centrado</td><td>#FFFFFF</td><td>#29403C Playfair</td><td>#7EBFB3 ou #BF907E</td></tr>
+        <tr><td>T4 Imagem dark</td><td>#29403C</td><td>#FFFFFF</td><td>#FFFFFF 40–60%</td></tr>
+        <tr><td>T5 Lista</td><td>#FFFFFF</td><td>#29403C + #6A5B56</td><td>Dot #7EBFB3</td></tr>
+        <tr><td>T6 CTA</td><td>#29403C</td><td>#FFFFFF Playfair</td><td>Pétala #FFFFFF 8%</td></tr>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="sec-label">Ritmo narrativo — sequência recomendada</div>
+      <div class="rh" style="background:#29403C"><span class="rh-n" style="color:#7EBFB3">01</span><span class="rh-t" style="color:#F7F6F4">T1 · Capa Hero</span><span class="rh-s" style="color:#7EBFB3">Playfair 700 · pétalas</span></div>
+      <div class="rh" style="background:#EEF2F1;border:.5px solid var(--border)"><span class="rh-n" style="color:var(--cinza)">02</span><span class="rh-t" style="color:var(--verde)">T2 · Texto — contexto/problema</span><span class="rh-s" style="color:var(--cinza)">Surface · Educativo</span></div>
+      <div class="rh" style="background:#EAF4F2;border:.5px solid rgba(126,191,179,.2)"><span class="rh-n" style="color:#7EBFB3">03–05</span><span class="rh-t" style="color:#1F6B62">T3 ou T5 · Desenvolvimento</span><span class="rh-s" style="color:var(--cinza)">Prático · Turquesa</span></div>
+      <div class="rh" style="background:#F5EDEA;border:.5px solid rgba(191,144,126,.2)"><span class="rh-n" style="color:#BF907E">N-1</span><span class="rh-t" style="color:#8B4A38">T3 · Conexão emocional</span><span class="rh-s" style="color:var(--cinza)">Terracota · validação</span></div>
+      <div class="rh" style="background:#29403C"><span class="rh-n" style="color:#7EBFB3">FIM</span><span class="rh-t" style="color:#F7F6F4">T6 · CTA Final</span><span class="rh-s" style="color:#7EBFB3">Logo + tagline + ação</span></div>
+    </div>
+
+  </div>
+
+  <!-- CONTEÚDO -->
+  <div id="conteudo" class="panel">
+    <div class="section">
+      <div class="sec-label">4 tipos estratégicos de slide</div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px">
+        <div style="background:#fff;border:.5px solid var(--border-md);border-radius:10px;padding:.85rem"><div style="font-size:9px;font-weight:500;text-transform:uppercase;letter-spacing:.07em;color:var(--verde);font-family:var(--mt);margin-bottom:3px">Educativo</div><div style="font-size:9px;color:var(--cinza);font-family:var(--mt);margin-bottom:3px">Objetivo: autoridade</div><div style="font-family:var(--pf);font-size:11px;color:var(--verde);font-style:italic;line-height:1.4">"Por que seu filho não aprende com método tradicional"</div></div>
+        <div style="background:#fff;border:.5px solid var(--border-md);border-radius:10px;padding:.85rem"><div style="font-size:9px;font-weight:500;text-transform:uppercase;letter-spacing:.07em;color:#8B4A38;font-family:var(--mt);margin-bottom:3px">Emocional</div><div style="font-size:9px;color:var(--cinza);font-family:var(--mt);margin-bottom:3px">Objetivo: conexão</div><div style="font-family:var(--pf);font-size:11px;color:var(--verde);font-style:italic;line-height:1.4">"Você não é uma mãe ruim…"</div></div>
+        <div style="background:#fff;border:.5px solid var(--border-md);border-radius:10px;padding:.85rem"><div style="font-size:9px;font-weight:500;text-transform:uppercase;letter-spacing:.07em;color:#1F6B62;font-family:var(--mt);margin-bottom:3px">Prático</div><div style="font-size:9px;color:var(--cinza);font-family:var(--mt);margin-bottom:3px">Objetivo: conversão</div><div style="font-family:var(--pf);font-size:11px;color:var(--verde);font-style:italic;line-height:1.4">"3 ajustes que funcionam hoje à noite"</div></div>
+        <div style="background:#fff;border:.5px solid var(--border-md);border-radius:10px;padding:.85rem"><div style="font-size:9px;font-weight:500;text-transform:uppercase;letter-spacing:.07em;color:var(--marrom);font-family:var(--mt);margin-bottom:3px">Prova</div><div style="font-size:9px;color:var(--cinza);font-family:var(--mt);margin-bottom:3px">Objetivo: confiança</div><div style="font-family:var(--pf);font-size:11px;color:var(--verde);font-style:italic;line-height:1.4">Casos reais · números · resultados</div></div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="sec-label">Taglines oficiais — rotatórias no CTA</div>
+      <div class="tl-row"><div class="tl-text">Aprender com sentido, viver com leveza.</div></div>
+      <div class="tl-row"><div class="tl-text">Cada criança tem um caminho. Eu te ajudo a encontrar.</div></div>
+      <div class="tl-row"><div class="tl-text">A mente floresce quando é cuidada com amor.</div></div>
+    </div>
+    <div class="section">
+      <div class="sec-label">Promessa central</div>
+      <div style="background:#EBF0EF;border-radius:10px;padding:1rem 1.1rem;border-left:3px solid var(--verde)">
+        <div style="font-family:var(--pf);font-size:15px;font-weight:600;color:var(--verde);margin-bottom:4px">"Não prometo milagre. Prometo caminho."</div>
+        <div style="font-size:10px;color:var(--cinza);font-family:var(--mt)">Headline de slide CTA ou capa de carrossel emocional.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function st(id){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
